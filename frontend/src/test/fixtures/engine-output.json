@@ -1,0 +1,3523 @@
+{
+ "catalog": {
+  "algorithms": [
+   {
+    "id": "bubble_sort",
+    "name": "Bubble Sort",
+    "kind": "sort",
+    "summary": "Repeatedly swaps adjacent out-of-order pairs; stops early after a pass with no swaps.",
+    "complexity": {
+     "best": "O(n)",
+     "average": "O(n²)",
+     "worst": "O(n²)",
+     "space": "O(1)"
+    },
+    "requires_target": false,
+    "requires_sorted_input": false
+   },
+   {
+    "id": "insertion_sort",
+    "name": "Insertion Sort",
+    "kind": "sort",
+    "summary": "Grows a sorted prefix by shifting larger elements right and inserting each key into the gap.",
+    "complexity": {
+     "best": "O(n)",
+     "average": "O(n²)",
+     "worst": "O(n²)",
+     "space": "O(1)"
+    },
+    "requires_target": false,
+    "requires_sorted_input": false
+   },
+   {
+    "id": "merge_sort",
+    "name": "Merge Sort",
+    "kind": "sort",
+    "summary": "Recursively splits the array in half, then merges sorted halves through auxiliary buffers.",
+    "complexity": {
+     "best": "O(n log n)",
+     "average": "O(n log n)",
+     "worst": "O(n log n)",
+     "space": "O(n)"
+    },
+    "requires_target": false,
+    "requires_sorted_input": false
+   },
+   {
+    "id": "linear_search",
+    "name": "Linear Search",
+    "kind": "search",
+    "summary": "Checks every element from left to right and returns the first match.",
+    "complexity": {
+     "best": "O(1)",
+     "average": "O(n)",
+     "worst": "O(n)",
+     "space": "O(1)"
+    },
+    "requires_target": true,
+    "requires_sorted_input": false
+   },
+   {
+    "id": "binary_search",
+    "name": "Binary Search",
+    "kind": "search",
+    "summary": "Halves the search range of an ascending array by comparing the target with the midpoint.",
+    "complexity": {
+     "best": "O(1)",
+     "average": "O(log n)",
+     "worst": "O(log n)",
+     "space": "O(1)"
+    },
+    "requires_target": true,
+    "requires_sorted_input": true
+   }
+  ],
+  "limits": {
+   "max_length": 50,
+   "min_value": -999,
+   "max_value": 999
+  }
+ },
+ "traces": {
+  "bubble_basic": {
+   "execution_id": "fixture-bubble_basic",
+   "algorithm": "bubble_sort",
+   "initial_state": [
+    5,
+    1,
+    4,
+    2,
+    8
+   ],
+   "target": null,
+   "events": [
+    {
+     "step_id": 0,
+     "algorithm": "bubble_sort",
+     "event_type": "compare",
+     "description": "Compare a[0]=5 with a[1]=1: 5 > 1 → out of order, swap",
+     "indices": [
+      0,
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "pass": 1,
+      "j": 0,
+      "sorted_from": 5
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 1,
+     "algorithm": "bubble_sort",
+     "event_type": "swap",
+     "description": "Swap a[0]=5 and a[1]=1",
+     "indices": [
+      0,
+      1
+     ],
+     "mutations": [
+      {
+       "index": 0,
+       "old": 5,
+       "new": 1
+      },
+      {
+       "index": 1,
+       "old": 1,
+       "new": 5
+      }
+     ],
+     "variables": {
+      "pass": 1,
+      "j": 0,
+      "sorted_from": 5
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 1,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 2,
+     "algorithm": "bubble_sort",
+     "event_type": "compare",
+     "description": "Compare a[1]=5 with a[2]=4: 5 > 4 → out of order, swap",
+     "indices": [
+      1,
+      2
+     ],
+     "mutations": [],
+     "variables": {
+      "pass": 1,
+      "j": 1,
+      "sorted_from": 5
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 1,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 3,
+     "algorithm": "bubble_sort",
+     "event_type": "swap",
+     "description": "Swap a[1]=5 and a[2]=4",
+     "indices": [
+      1,
+      2
+     ],
+     "mutations": [
+      {
+       "index": 1,
+       "old": 5,
+       "new": 4
+      },
+      {
+       "index": 2,
+       "old": 4,
+       "new": 5
+      }
+     ],
+     "variables": {
+      "pass": 1,
+      "j": 1,
+      "sorted_from": 5
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 2,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 4,
+     "algorithm": "bubble_sort",
+     "event_type": "compare",
+     "description": "Compare a[2]=5 with a[3]=2: 5 > 2 → out of order, swap",
+     "indices": [
+      2,
+      3
+     ],
+     "mutations": [],
+     "variables": {
+      "pass": 1,
+      "j": 2,
+      "sorted_from": 5
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 2,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 5,
+     "algorithm": "bubble_sort",
+     "event_type": "swap",
+     "description": "Swap a[2]=5 and a[3]=2",
+     "indices": [
+      2,
+      3
+     ],
+     "mutations": [
+      {
+       "index": 2,
+       "old": 5,
+       "new": 2
+      },
+      {
+       "index": 3,
+       "old": 2,
+       "new": 5
+      }
+     ],
+     "variables": {
+      "pass": 1,
+      "j": 2,
+      "sorted_from": 5
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 3,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 6,
+     "algorithm": "bubble_sort",
+     "event_type": "compare",
+     "description": "Compare a[3]=5 with a[4]=8: 5 < 8 → in order, no swap",
+     "indices": [
+      3,
+      4
+     ],
+     "mutations": [],
+     "variables": {
+      "pass": 1,
+      "j": 3,
+      "sorted_from": 5
+     },
+     "metadata": {
+      "comparisons": 4,
+      "swaps": 3,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 7,
+     "algorithm": "bubble_sort",
+     "event_type": "compare",
+     "description": "Compare a[0]=1 with a[1]=4: 1 < 4 → in order, no swap",
+     "indices": [
+      0,
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "pass": 2,
+      "j": 0,
+      "sorted_from": 4
+     },
+     "metadata": {
+      "comparisons": 5,
+      "swaps": 3,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 8,
+     "algorithm": "bubble_sort",
+     "event_type": "compare",
+     "description": "Compare a[1]=4 with a[2]=2: 4 > 2 → out of order, swap",
+     "indices": [
+      1,
+      2
+     ],
+     "mutations": [],
+     "variables": {
+      "pass": 2,
+      "j": 1,
+      "sorted_from": 4
+     },
+     "metadata": {
+      "comparisons": 6,
+      "swaps": 3,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 9,
+     "algorithm": "bubble_sort",
+     "event_type": "swap",
+     "description": "Swap a[1]=4 and a[2]=2",
+     "indices": [
+      1,
+      2
+     ],
+     "mutations": [
+      {
+       "index": 1,
+       "old": 4,
+       "new": 2
+      },
+      {
+       "index": 2,
+       "old": 2,
+       "new": 4
+      }
+     ],
+     "variables": {
+      "pass": 2,
+      "j": 1,
+      "sorted_from": 4
+     },
+     "metadata": {
+      "comparisons": 6,
+      "swaps": 4,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 10,
+     "algorithm": "bubble_sort",
+     "event_type": "compare",
+     "description": "Compare a[2]=4 with a[3]=5: 4 < 5 → in order, no swap",
+     "indices": [
+      2,
+      3
+     ],
+     "mutations": [],
+     "variables": {
+      "pass": 2,
+      "j": 2,
+      "sorted_from": 4
+     },
+     "metadata": {
+      "comparisons": 7,
+      "swaps": 4,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 11,
+     "algorithm": "bubble_sort",
+     "event_type": "compare",
+     "description": "Compare a[0]=1 with a[1]=2: 1 < 2 → in order, no swap",
+     "indices": [
+      0,
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "pass": 3,
+      "j": 0,
+      "sorted_from": 3
+     },
+     "metadata": {
+      "comparisons": 8,
+      "swaps": 4,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 12,
+     "algorithm": "bubble_sort",
+     "event_type": "compare",
+     "description": "Compare a[1]=2 with a[2]=4: 2 < 4 → in order, no swap",
+     "indices": [
+      1,
+      2
+     ],
+     "mutations": [],
+     "variables": {
+      "pass": 3,
+      "j": 1,
+      "sorted_from": 3
+     },
+     "metadata": {
+      "comparisons": 9,
+      "swaps": 4,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 13,
+     "algorithm": "bubble_sort",
+     "event_type": "complete",
+     "description": "Sorted 5 elements in 3 passes: pass 3 made no swaps, so the remaining prefix is already in order",
+     "indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "mutations": [],
+     "variables": {
+      "passes": 3
+     },
+     "metadata": {
+      "comparisons": 9,
+      "swaps": 4,
+      "writes": 0
+     }
+    }
+   ],
+   "final_state": [
+    1,
+    2,
+    4,
+    5,
+    8
+   ],
+   "found_index": null,
+   "stats": {
+    "steps": 14,
+    "comparisons": 9,
+    "swaps": 4,
+    "writes": 0
+   }
+  },
+  "bubble_empty": {
+   "execution_id": "fixture-bubble_empty",
+   "algorithm": "bubble_sort",
+   "initial_state": [],
+   "target": null,
+   "events": [
+    {
+     "step_id": 0,
+     "algorithm": "bubble_sort",
+     "event_type": "complete",
+     "description": "Array has 0 elements; it is already sorted",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "passes": 0
+     },
+     "metadata": {
+      "comparisons": 0,
+      "swaps": 0,
+      "writes": 0
+     }
+    }
+   ],
+   "final_state": [],
+   "found_index": null,
+   "stats": {
+    "steps": 1,
+    "comparisons": 0,
+    "swaps": 0,
+    "writes": 0
+   }
+  },
+  "insertion_reversed": {
+   "execution_id": "fixture-insertion_reversed",
+   "algorithm": "insertion_sort",
+   "initial_state": [
+    4,
+    3,
+    2,
+    1
+   ],
+   "target": null,
+   "events": [
+    {
+     "step_id": 0,
+     "algorithm": "insertion_sort",
+     "event_type": "select",
+     "description": "Select key = a[1] = 3 and insert it into the sorted prefix a[0..0]",
+     "indices": [
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 1,
+      "key": 3,
+      "sorted_until": 0
+     },
+     "metadata": {
+      "comparisons": 0,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 1,
+     "algorithm": "insertion_sort",
+     "event_type": "compare",
+     "description": "Compare a[0]=4 with key=3: 4 > 3 → shift a[0] right",
+     "indices": [
+      0
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 1,
+      "j": 0,
+      "key": 3
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 2,
+     "algorithm": "insertion_sort",
+     "event_type": "write",
+     "description": "Shift a[0] right: write 4 to a[1] (was 3)",
+     "indices": [
+      1
+     ],
+     "mutations": [
+      {
+       "index": 1,
+       "old": 3,
+       "new": 4
+      }
+     ],
+     "variables": {
+      "i": 1,
+      "j": 0,
+      "key": 3
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 1
+     }
+    },
+    {
+     "step_id": 3,
+     "algorithm": "insertion_sort",
+     "event_type": "write",
+     "description": "Insert key at the front: write 3 to a[0] (was 4)",
+     "indices": [
+      0
+     ],
+     "mutations": [
+      {
+       "index": 0,
+       "old": 4,
+       "new": 3
+      }
+     ],
+     "variables": {
+      "i": 1,
+      "j": -1,
+      "key": 3
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 2
+     }
+    },
+    {
+     "step_id": 4,
+     "algorithm": "insertion_sort",
+     "event_type": "select",
+     "description": "Select key = a[2] = 2 and insert it into the sorted prefix a[0..1]",
+     "indices": [
+      2
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 2,
+      "key": 2,
+      "sorted_until": 1
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 2
+     }
+    },
+    {
+     "step_id": 5,
+     "algorithm": "insertion_sort",
+     "event_type": "compare",
+     "description": "Compare a[1]=4 with key=2: 4 > 2 → shift a[1] right",
+     "indices": [
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 2,
+      "j": 1,
+      "key": 2
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 2
+     }
+    },
+    {
+     "step_id": 6,
+     "algorithm": "insertion_sort",
+     "event_type": "write",
+     "description": "Shift a[1] right: write 4 to a[2] (was 2)",
+     "indices": [
+      2
+     ],
+     "mutations": [
+      {
+       "index": 2,
+       "old": 2,
+       "new": 4
+      }
+     ],
+     "variables": {
+      "i": 2,
+      "j": 1,
+      "key": 2
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 3
+     }
+    },
+    {
+     "step_id": 7,
+     "algorithm": "insertion_sort",
+     "event_type": "compare",
+     "description": "Compare a[0]=3 with key=2: 3 > 2 → shift a[0] right",
+     "indices": [
+      0
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 2,
+      "j": 0,
+      "key": 2
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 0,
+      "writes": 3
+     }
+    },
+    {
+     "step_id": 8,
+     "algorithm": "insertion_sort",
+     "event_type": "write",
+     "description": "Shift a[0] right: write 3 to a[1] (was 4)",
+     "indices": [
+      1
+     ],
+     "mutations": [
+      {
+       "index": 1,
+       "old": 4,
+       "new": 3
+      }
+     ],
+     "variables": {
+      "i": 2,
+      "j": 0,
+      "key": 2
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 0,
+      "writes": 4
+     }
+    },
+    {
+     "step_id": 9,
+     "algorithm": "insertion_sort",
+     "event_type": "write",
+     "description": "Insert key at the front: write 2 to a[0] (was 3)",
+     "indices": [
+      0
+     ],
+     "mutations": [
+      {
+       "index": 0,
+       "old": 3,
+       "new": 2
+      }
+     ],
+     "variables": {
+      "i": 2,
+      "j": -1,
+      "key": 2
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 0,
+      "writes": 5
+     }
+    },
+    {
+     "step_id": 10,
+     "algorithm": "insertion_sort",
+     "event_type": "select",
+     "description": "Select key = a[3] = 1 and insert it into the sorted prefix a[0..2]",
+     "indices": [
+      3
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 3,
+      "key": 1,
+      "sorted_until": 2
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 0,
+      "writes": 5
+     }
+    },
+    {
+     "step_id": 11,
+     "algorithm": "insertion_sort",
+     "event_type": "compare",
+     "description": "Compare a[2]=4 with key=1: 4 > 1 → shift a[2] right",
+     "indices": [
+      2
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 3,
+      "j": 2,
+      "key": 1
+     },
+     "metadata": {
+      "comparisons": 4,
+      "swaps": 0,
+      "writes": 5
+     }
+    },
+    {
+     "step_id": 12,
+     "algorithm": "insertion_sort",
+     "event_type": "write",
+     "description": "Shift a[2] right: write 4 to a[3] (was 1)",
+     "indices": [
+      3
+     ],
+     "mutations": [
+      {
+       "index": 3,
+       "old": 1,
+       "new": 4
+      }
+     ],
+     "variables": {
+      "i": 3,
+      "j": 2,
+      "key": 1
+     },
+     "metadata": {
+      "comparisons": 4,
+      "swaps": 0,
+      "writes": 6
+     }
+    },
+    {
+     "step_id": 13,
+     "algorithm": "insertion_sort",
+     "event_type": "compare",
+     "description": "Compare a[1]=3 with key=1: 3 > 1 → shift a[1] right",
+     "indices": [
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 3,
+      "j": 1,
+      "key": 1
+     },
+     "metadata": {
+      "comparisons": 5,
+      "swaps": 0,
+      "writes": 6
+     }
+    },
+    {
+     "step_id": 14,
+     "algorithm": "insertion_sort",
+     "event_type": "write",
+     "description": "Shift a[1] right: write 3 to a[2] (was 4)",
+     "indices": [
+      2
+     ],
+     "mutations": [
+      {
+       "index": 2,
+       "old": 4,
+       "new": 3
+      }
+     ],
+     "variables": {
+      "i": 3,
+      "j": 1,
+      "key": 1
+     },
+     "metadata": {
+      "comparisons": 5,
+      "swaps": 0,
+      "writes": 7
+     }
+    },
+    {
+     "step_id": 15,
+     "algorithm": "insertion_sort",
+     "event_type": "compare",
+     "description": "Compare a[0]=2 with key=1: 2 > 1 → shift a[0] right",
+     "indices": [
+      0
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 3,
+      "j": 0,
+      "key": 1
+     },
+     "metadata": {
+      "comparisons": 6,
+      "swaps": 0,
+      "writes": 7
+     }
+    },
+    {
+     "step_id": 16,
+     "algorithm": "insertion_sort",
+     "event_type": "write",
+     "description": "Shift a[0] right: write 2 to a[1] (was 3)",
+     "indices": [
+      1
+     ],
+     "mutations": [
+      {
+       "index": 1,
+       "old": 3,
+       "new": 2
+      }
+     ],
+     "variables": {
+      "i": 3,
+      "j": 0,
+      "key": 1
+     },
+     "metadata": {
+      "comparisons": 6,
+      "swaps": 0,
+      "writes": 8
+     }
+    },
+    {
+     "step_id": 17,
+     "algorithm": "insertion_sort",
+     "event_type": "write",
+     "description": "Insert key at the front: write 1 to a[0] (was 2)",
+     "indices": [
+      0
+     ],
+     "mutations": [
+      {
+       "index": 0,
+       "old": 2,
+       "new": 1
+      }
+     ],
+     "variables": {
+      "i": 3,
+      "j": -1,
+      "key": 1
+     },
+     "metadata": {
+      "comparisons": 6,
+      "swaps": 0,
+      "writes": 9
+     }
+    },
+    {
+     "step_id": 18,
+     "algorithm": "insertion_sort",
+     "event_type": "complete",
+     "description": "Sorted 4 elements: every key has been inserted into the sorted prefix",
+     "indices": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "mutations": [],
+     "variables": {},
+     "metadata": {
+      "comparisons": 6,
+      "swaps": 0,
+      "writes": 9
+     }
+    }
+   ],
+   "final_state": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "found_index": null,
+   "stats": {
+    "steps": 19,
+    "comparisons": 6,
+    "swaps": 0,
+    "writes": 9
+   }
+  },
+  "merge_mixed": {
+   "execution_id": "fixture-merge_mixed",
+   "algorithm": "merge_sort",
+   "initial_state": [
+    5,
+    2,
+    4,
+    7,
+    1,
+    3,
+    2,
+    6
+   ],
+   "target": null,
+   "events": [
+    {
+     "step_id": 0,
+     "algorithm": "merge_sort",
+     "event_type": "partition",
+     "description": "Split a[0..7] into a[0..3] and a[4..7]",
+     "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0
+     },
+     "metadata": {
+      "comparisons": 0,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 1,
+     "algorithm": "merge_sort",
+     "event_type": "partition",
+     "description": "Split a[0..3] into a[0..1] and a[2..3]",
+     "indices": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 1,
+      "hi": 3,
+      "depth": 1
+     },
+     "metadata": {
+      "comparisons": 0,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 2,
+     "algorithm": "merge_sort",
+     "event_type": "partition",
+     "description": "Split a[0..1] into a[0..0] and a[1..1]",
+     "indices": [
+      0,
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 0,
+      "hi": 1,
+      "depth": 2
+     },
+     "metadata": {
+      "comparisons": 0,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 3,
+     "algorithm": "merge_sort",
+     "event_type": "select",
+     "description": "Merge sorted runs left=[5] and right=[2] back into a[0..1]",
+     "indices": [
+      0,
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 0,
+      "hi": 1,
+      "depth": 2,
+      "left": [
+       5
+      ],
+      "right": [
+       2
+      ]
+     },
+     "metadata": {
+      "comparisons": 0,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 4,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[0]=5 with right[0]=2: 5 > 2 → take right[0]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 0,
+      "hi": 1,
+      "depth": 2,
+      "i": 0,
+      "j": 0,
+      "k": 0,
+      "left": [
+       5
+      ],
+      "right": [
+       2
+      ]
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 5,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take right[0]: write 2 to a[0] (was 5)",
+     "indices": [
+      0
+     ],
+     "mutations": [
+      {
+       "index": 0,
+       "old": 5,
+       "new": 2
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 0,
+      "hi": 1,
+      "depth": 2,
+      "i": 0,
+      "j": 0,
+      "k": 0,
+      "left": [
+       5
+      ],
+      "right": [
+       2
+      ]
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 1
+     }
+    },
+    {
+     "step_id": 6,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Right run exhausted, copy left[0]: write 5 to a[1] (was 2)",
+     "indices": [
+      1
+     ],
+     "mutations": [
+      {
+       "index": 1,
+       "old": 2,
+       "new": 5
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 0,
+      "hi": 1,
+      "depth": 2,
+      "i": 0,
+      "j": 1,
+      "k": 1,
+      "left": [
+       5
+      ],
+      "right": [
+       2
+      ]
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 2
+     }
+    },
+    {
+     "step_id": 7,
+     "algorithm": "merge_sort",
+     "event_type": "partition",
+     "description": "Split a[2..3] into a[2..2] and a[3..3]",
+     "indices": [
+      2,
+      3
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 2,
+      "mid": 2,
+      "hi": 3,
+      "depth": 2
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 2
+     }
+    },
+    {
+     "step_id": 8,
+     "algorithm": "merge_sort",
+     "event_type": "select",
+     "description": "Merge sorted runs left=[4] and right=[7] back into a[2..3]",
+     "indices": [
+      2,
+      3
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 2,
+      "mid": 2,
+      "hi": 3,
+      "depth": 2,
+      "left": [
+       4
+      ],
+      "right": [
+       7
+      ]
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 2
+     }
+    },
+    {
+     "step_id": 9,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[0]=4 with right[0]=7: 4 < 7 → take left[0]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 2,
+      "mid": 2,
+      "hi": 3,
+      "depth": 2,
+      "i": 0,
+      "j": 0,
+      "k": 2,
+      "left": [
+       4
+      ],
+      "right": [
+       7
+      ]
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 2
+     }
+    },
+    {
+     "step_id": 10,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take left[0]: write 4 to a[2] (was 4)",
+     "indices": [
+      2
+     ],
+     "mutations": [
+      {
+       "index": 2,
+       "old": 4,
+       "new": 4
+      }
+     ],
+     "variables": {
+      "lo": 2,
+      "mid": 2,
+      "hi": 3,
+      "depth": 2,
+      "i": 0,
+      "j": 0,
+      "k": 2,
+      "left": [
+       4
+      ],
+      "right": [
+       7
+      ]
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 3
+     }
+    },
+    {
+     "step_id": 11,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Left run exhausted, copy right[0]: write 7 to a[3] (was 7)",
+     "indices": [
+      3
+     ],
+     "mutations": [
+      {
+       "index": 3,
+       "old": 7,
+       "new": 7
+      }
+     ],
+     "variables": {
+      "lo": 2,
+      "mid": 2,
+      "hi": 3,
+      "depth": 2,
+      "i": 1,
+      "j": 0,
+      "k": 3,
+      "left": [
+       4
+      ],
+      "right": [
+       7
+      ]
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 4
+     }
+    },
+    {
+     "step_id": 12,
+     "algorithm": "merge_sort",
+     "event_type": "select",
+     "description": "Merge sorted runs left=[2, 5] and right=[4, 7] back into a[0..3]",
+     "indices": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 1,
+      "hi": 3,
+      "depth": 1,
+      "left": [
+       2,
+       5
+      ],
+      "right": [
+       4,
+       7
+      ]
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 4
+     }
+    },
+    {
+     "step_id": 13,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[0]=2 with right[0]=4: 2 < 4 → take left[0]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 1,
+      "hi": 3,
+      "depth": 1,
+      "i": 0,
+      "j": 0,
+      "k": 0,
+      "left": [
+       2,
+       5
+      ],
+      "right": [
+       4,
+       7
+      ]
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 0,
+      "writes": 4
+     }
+    },
+    {
+     "step_id": 14,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take left[0]: write 2 to a[0] (was 2)",
+     "indices": [
+      0
+     ],
+     "mutations": [
+      {
+       "index": 0,
+       "old": 2,
+       "new": 2
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 1,
+      "hi": 3,
+      "depth": 1,
+      "i": 0,
+      "j": 0,
+      "k": 0,
+      "left": [
+       2,
+       5
+      ],
+      "right": [
+       4,
+       7
+      ]
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 0,
+      "writes": 5
+     }
+    },
+    {
+     "step_id": 15,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[1]=5 with right[0]=4: 5 > 4 → take right[0]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 1,
+      "hi": 3,
+      "depth": 1,
+      "i": 1,
+      "j": 0,
+      "k": 1,
+      "left": [
+       2,
+       5
+      ],
+      "right": [
+       4,
+       7
+      ]
+     },
+     "metadata": {
+      "comparisons": 4,
+      "swaps": 0,
+      "writes": 5
+     }
+    },
+    {
+     "step_id": 16,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take right[0]: write 4 to a[1] (was 5)",
+     "indices": [
+      1
+     ],
+     "mutations": [
+      {
+       "index": 1,
+       "old": 5,
+       "new": 4
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 1,
+      "hi": 3,
+      "depth": 1,
+      "i": 1,
+      "j": 0,
+      "k": 1,
+      "left": [
+       2,
+       5
+      ],
+      "right": [
+       4,
+       7
+      ]
+     },
+     "metadata": {
+      "comparisons": 4,
+      "swaps": 0,
+      "writes": 6
+     }
+    },
+    {
+     "step_id": 17,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[1]=5 with right[1]=7: 5 < 7 → take left[1]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 1,
+      "hi": 3,
+      "depth": 1,
+      "i": 1,
+      "j": 1,
+      "k": 2,
+      "left": [
+       2,
+       5
+      ],
+      "right": [
+       4,
+       7
+      ]
+     },
+     "metadata": {
+      "comparisons": 5,
+      "swaps": 0,
+      "writes": 6
+     }
+    },
+    {
+     "step_id": 18,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take left[1]: write 5 to a[2] (was 4)",
+     "indices": [
+      2
+     ],
+     "mutations": [
+      {
+       "index": 2,
+       "old": 4,
+       "new": 5
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 1,
+      "hi": 3,
+      "depth": 1,
+      "i": 1,
+      "j": 1,
+      "k": 2,
+      "left": [
+       2,
+       5
+      ],
+      "right": [
+       4,
+       7
+      ]
+     },
+     "metadata": {
+      "comparisons": 5,
+      "swaps": 0,
+      "writes": 7
+     }
+    },
+    {
+     "step_id": 19,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Left run exhausted, copy right[1]: write 7 to a[3] (was 7)",
+     "indices": [
+      3
+     ],
+     "mutations": [
+      {
+       "index": 3,
+       "old": 7,
+       "new": 7
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 1,
+      "hi": 3,
+      "depth": 1,
+      "i": 2,
+      "j": 1,
+      "k": 3,
+      "left": [
+       2,
+       5
+      ],
+      "right": [
+       4,
+       7
+      ]
+     },
+     "metadata": {
+      "comparisons": 5,
+      "swaps": 0,
+      "writes": 8
+     }
+    },
+    {
+     "step_id": 20,
+     "algorithm": "merge_sort",
+     "event_type": "partition",
+     "description": "Split a[4..7] into a[4..5] and a[6..7]",
+     "indices": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "mid": 5,
+      "hi": 7,
+      "depth": 1
+     },
+     "metadata": {
+      "comparisons": 5,
+      "swaps": 0,
+      "writes": 8
+     }
+    },
+    {
+     "step_id": 21,
+     "algorithm": "merge_sort",
+     "event_type": "partition",
+     "description": "Split a[4..5] into a[4..4] and a[5..5]",
+     "indices": [
+      4,
+      5
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "mid": 4,
+      "hi": 5,
+      "depth": 2
+     },
+     "metadata": {
+      "comparisons": 5,
+      "swaps": 0,
+      "writes": 8
+     }
+    },
+    {
+     "step_id": 22,
+     "algorithm": "merge_sort",
+     "event_type": "select",
+     "description": "Merge sorted runs left=[1] and right=[3] back into a[4..5]",
+     "indices": [
+      4,
+      5
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "mid": 4,
+      "hi": 5,
+      "depth": 2,
+      "left": [
+       1
+      ],
+      "right": [
+       3
+      ]
+     },
+     "metadata": {
+      "comparisons": 5,
+      "swaps": 0,
+      "writes": 8
+     }
+    },
+    {
+     "step_id": 23,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[0]=1 with right[0]=3: 1 < 3 → take left[0]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "mid": 4,
+      "hi": 5,
+      "depth": 2,
+      "i": 0,
+      "j": 0,
+      "k": 4,
+      "left": [
+       1
+      ],
+      "right": [
+       3
+      ]
+     },
+     "metadata": {
+      "comparisons": 6,
+      "swaps": 0,
+      "writes": 8
+     }
+    },
+    {
+     "step_id": 24,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take left[0]: write 1 to a[4] (was 1)",
+     "indices": [
+      4
+     ],
+     "mutations": [
+      {
+       "index": 4,
+       "old": 1,
+       "new": 1
+      }
+     ],
+     "variables": {
+      "lo": 4,
+      "mid": 4,
+      "hi": 5,
+      "depth": 2,
+      "i": 0,
+      "j": 0,
+      "k": 4,
+      "left": [
+       1
+      ],
+      "right": [
+       3
+      ]
+     },
+     "metadata": {
+      "comparisons": 6,
+      "swaps": 0,
+      "writes": 9
+     }
+    },
+    {
+     "step_id": 25,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Left run exhausted, copy right[0]: write 3 to a[5] (was 3)",
+     "indices": [
+      5
+     ],
+     "mutations": [
+      {
+       "index": 5,
+       "old": 3,
+       "new": 3
+      }
+     ],
+     "variables": {
+      "lo": 4,
+      "mid": 4,
+      "hi": 5,
+      "depth": 2,
+      "i": 1,
+      "j": 0,
+      "k": 5,
+      "left": [
+       1
+      ],
+      "right": [
+       3
+      ]
+     },
+     "metadata": {
+      "comparisons": 6,
+      "swaps": 0,
+      "writes": 10
+     }
+    },
+    {
+     "step_id": 26,
+     "algorithm": "merge_sort",
+     "event_type": "partition",
+     "description": "Split a[6..7] into a[6..6] and a[7..7]",
+     "indices": [
+      6,
+      7
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 6,
+      "mid": 6,
+      "hi": 7,
+      "depth": 2
+     },
+     "metadata": {
+      "comparisons": 6,
+      "swaps": 0,
+      "writes": 10
+     }
+    },
+    {
+     "step_id": 27,
+     "algorithm": "merge_sort",
+     "event_type": "select",
+     "description": "Merge sorted runs left=[2] and right=[6] back into a[6..7]",
+     "indices": [
+      6,
+      7
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 6,
+      "mid": 6,
+      "hi": 7,
+      "depth": 2,
+      "left": [
+       2
+      ],
+      "right": [
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 6,
+      "swaps": 0,
+      "writes": 10
+     }
+    },
+    {
+     "step_id": 28,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[0]=2 with right[0]=6: 2 < 6 → take left[0]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 6,
+      "mid": 6,
+      "hi": 7,
+      "depth": 2,
+      "i": 0,
+      "j": 0,
+      "k": 6,
+      "left": [
+       2
+      ],
+      "right": [
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 7,
+      "swaps": 0,
+      "writes": 10
+     }
+    },
+    {
+     "step_id": 29,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take left[0]: write 2 to a[6] (was 2)",
+     "indices": [
+      6
+     ],
+     "mutations": [
+      {
+       "index": 6,
+       "old": 2,
+       "new": 2
+      }
+     ],
+     "variables": {
+      "lo": 6,
+      "mid": 6,
+      "hi": 7,
+      "depth": 2,
+      "i": 0,
+      "j": 0,
+      "k": 6,
+      "left": [
+       2
+      ],
+      "right": [
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 7,
+      "swaps": 0,
+      "writes": 11
+     }
+    },
+    {
+     "step_id": 30,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Left run exhausted, copy right[0]: write 6 to a[7] (was 6)",
+     "indices": [
+      7
+     ],
+     "mutations": [
+      {
+       "index": 7,
+       "old": 6,
+       "new": 6
+      }
+     ],
+     "variables": {
+      "lo": 6,
+      "mid": 6,
+      "hi": 7,
+      "depth": 2,
+      "i": 1,
+      "j": 0,
+      "k": 7,
+      "left": [
+       2
+      ],
+      "right": [
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 7,
+      "swaps": 0,
+      "writes": 12
+     }
+    },
+    {
+     "step_id": 31,
+     "algorithm": "merge_sort",
+     "event_type": "select",
+     "description": "Merge sorted runs left=[1, 3] and right=[2, 6] back into a[4..7]",
+     "indices": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "mid": 5,
+      "hi": 7,
+      "depth": 1,
+      "left": [
+       1,
+       3
+      ],
+      "right": [
+       2,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 7,
+      "swaps": 0,
+      "writes": 12
+     }
+    },
+    {
+     "step_id": 32,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[0]=1 with right[0]=2: 1 < 2 → take left[0]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "mid": 5,
+      "hi": 7,
+      "depth": 1,
+      "i": 0,
+      "j": 0,
+      "k": 4,
+      "left": [
+       1,
+       3
+      ],
+      "right": [
+       2,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 8,
+      "swaps": 0,
+      "writes": 12
+     }
+    },
+    {
+     "step_id": 33,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take left[0]: write 1 to a[4] (was 1)",
+     "indices": [
+      4
+     ],
+     "mutations": [
+      {
+       "index": 4,
+       "old": 1,
+       "new": 1
+      }
+     ],
+     "variables": {
+      "lo": 4,
+      "mid": 5,
+      "hi": 7,
+      "depth": 1,
+      "i": 0,
+      "j": 0,
+      "k": 4,
+      "left": [
+       1,
+       3
+      ],
+      "right": [
+       2,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 8,
+      "swaps": 0,
+      "writes": 13
+     }
+    },
+    {
+     "step_id": 34,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[1]=3 with right[0]=2: 3 > 2 → take right[0]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "mid": 5,
+      "hi": 7,
+      "depth": 1,
+      "i": 1,
+      "j": 0,
+      "k": 5,
+      "left": [
+       1,
+       3
+      ],
+      "right": [
+       2,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 9,
+      "swaps": 0,
+      "writes": 13
+     }
+    },
+    {
+     "step_id": 35,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take right[0]: write 2 to a[5] (was 3)",
+     "indices": [
+      5
+     ],
+     "mutations": [
+      {
+       "index": 5,
+       "old": 3,
+       "new": 2
+      }
+     ],
+     "variables": {
+      "lo": 4,
+      "mid": 5,
+      "hi": 7,
+      "depth": 1,
+      "i": 1,
+      "j": 0,
+      "k": 5,
+      "left": [
+       1,
+       3
+      ],
+      "right": [
+       2,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 9,
+      "swaps": 0,
+      "writes": 14
+     }
+    },
+    {
+     "step_id": 36,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[1]=3 with right[1]=6: 3 < 6 → take left[1]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "mid": 5,
+      "hi": 7,
+      "depth": 1,
+      "i": 1,
+      "j": 1,
+      "k": 6,
+      "left": [
+       1,
+       3
+      ],
+      "right": [
+       2,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 10,
+      "swaps": 0,
+      "writes": 14
+     }
+    },
+    {
+     "step_id": 37,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take left[1]: write 3 to a[6] (was 2)",
+     "indices": [
+      6
+     ],
+     "mutations": [
+      {
+       "index": 6,
+       "old": 2,
+       "new": 3
+      }
+     ],
+     "variables": {
+      "lo": 4,
+      "mid": 5,
+      "hi": 7,
+      "depth": 1,
+      "i": 1,
+      "j": 1,
+      "k": 6,
+      "left": [
+       1,
+       3
+      ],
+      "right": [
+       2,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 10,
+      "swaps": 0,
+      "writes": 15
+     }
+    },
+    {
+     "step_id": 38,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Left run exhausted, copy right[1]: write 6 to a[7] (was 6)",
+     "indices": [
+      7
+     ],
+     "mutations": [
+      {
+       "index": 7,
+       "old": 6,
+       "new": 6
+      }
+     ],
+     "variables": {
+      "lo": 4,
+      "mid": 5,
+      "hi": 7,
+      "depth": 1,
+      "i": 2,
+      "j": 1,
+      "k": 7,
+      "left": [
+       1,
+       3
+      ],
+      "right": [
+       2,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 10,
+      "swaps": 0,
+      "writes": 16
+     }
+    },
+    {
+     "step_id": 39,
+     "algorithm": "merge_sort",
+     "event_type": "select",
+     "description": "Merge sorted runs left=[2, 4, 5, 7] and right=[1, 2, 3, 6] back into a[0..7]",
+     "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 10,
+      "swaps": 0,
+      "writes": 16
+     }
+    },
+    {
+     "step_id": 40,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[0]=2 with right[0]=1: 2 > 1 → take right[0]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 0,
+      "j": 0,
+      "k": 0,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 11,
+      "swaps": 0,
+      "writes": 16
+     }
+    },
+    {
+     "step_id": 41,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take right[0]: write 1 to a[0] (was 2)",
+     "indices": [
+      0
+     ],
+     "mutations": [
+      {
+       "index": 0,
+       "old": 2,
+       "new": 1
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 0,
+      "j": 0,
+      "k": 0,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 11,
+      "swaps": 0,
+      "writes": 17
+     }
+    },
+    {
+     "step_id": 42,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[0]=2 with right[1]=2: 2 = 2 → take left[0] (ties take left, keeping the sort stable)",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 0,
+      "j": 1,
+      "k": 1,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 12,
+      "swaps": 0,
+      "writes": 17
+     }
+    },
+    {
+     "step_id": 43,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take left[0]: write 2 to a[1] (was 4)",
+     "indices": [
+      1
+     ],
+     "mutations": [
+      {
+       "index": 1,
+       "old": 4,
+       "new": 2
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 0,
+      "j": 1,
+      "k": 1,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 12,
+      "swaps": 0,
+      "writes": 18
+     }
+    },
+    {
+     "step_id": 44,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[1]=4 with right[1]=2: 4 > 2 → take right[1]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 1,
+      "j": 1,
+      "k": 2,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 13,
+      "swaps": 0,
+      "writes": 18
+     }
+    },
+    {
+     "step_id": 45,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take right[1]: write 2 to a[2] (was 5)",
+     "indices": [
+      2
+     ],
+     "mutations": [
+      {
+       "index": 2,
+       "old": 5,
+       "new": 2
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 1,
+      "j": 1,
+      "k": 2,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 13,
+      "swaps": 0,
+      "writes": 19
+     }
+    },
+    {
+     "step_id": 46,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[1]=4 with right[2]=3: 4 > 3 → take right[2]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 1,
+      "j": 2,
+      "k": 3,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 14,
+      "swaps": 0,
+      "writes": 19
+     }
+    },
+    {
+     "step_id": 47,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take right[2]: write 3 to a[3] (was 7)",
+     "indices": [
+      3
+     ],
+     "mutations": [
+      {
+       "index": 3,
+       "old": 7,
+       "new": 3
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 1,
+      "j": 2,
+      "k": 3,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 14,
+      "swaps": 0,
+      "writes": 20
+     }
+    },
+    {
+     "step_id": 48,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[1]=4 with right[3]=6: 4 < 6 → take left[1]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 1,
+      "j": 3,
+      "k": 4,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 15,
+      "swaps": 0,
+      "writes": 20
+     }
+    },
+    {
+     "step_id": 49,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take left[1]: write 4 to a[4] (was 1)",
+     "indices": [
+      4
+     ],
+     "mutations": [
+      {
+       "index": 4,
+       "old": 1,
+       "new": 4
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 1,
+      "j": 3,
+      "k": 4,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 15,
+      "swaps": 0,
+      "writes": 21
+     }
+    },
+    {
+     "step_id": 50,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[2]=5 with right[3]=6: 5 < 6 → take left[2]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 2,
+      "j": 3,
+      "k": 5,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 16,
+      "swaps": 0,
+      "writes": 21
+     }
+    },
+    {
+     "step_id": 51,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take left[2]: write 5 to a[5] (was 2)",
+     "indices": [
+      5
+     ],
+     "mutations": [
+      {
+       "index": 5,
+       "old": 2,
+       "new": 5
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 2,
+      "j": 3,
+      "k": 5,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 16,
+      "swaps": 0,
+      "writes": 22
+     }
+    },
+    {
+     "step_id": 52,
+     "algorithm": "merge_sort",
+     "event_type": "compare",
+     "description": "Compare left[3]=7 with right[3]=6: 7 > 6 → take right[3]",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 3,
+      "j": 3,
+      "k": 6,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 17,
+      "swaps": 0,
+      "writes": 22
+     }
+    },
+    {
+     "step_id": 53,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Take right[3]: write 6 to a[6] (was 3)",
+     "indices": [
+      6
+     ],
+     "mutations": [
+      {
+       "index": 6,
+       "old": 3,
+       "new": 6
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 3,
+      "j": 3,
+      "k": 6,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 17,
+      "swaps": 0,
+      "writes": 23
+     }
+    },
+    {
+     "step_id": 54,
+     "algorithm": "merge_sort",
+     "event_type": "write",
+     "description": "Right run exhausted, copy left[3]: write 7 to a[7] (was 6)",
+     "indices": [
+      7
+     ],
+     "mutations": [
+      {
+       "index": 7,
+       "old": 6,
+       "new": 7
+      }
+     ],
+     "variables": {
+      "lo": 0,
+      "mid": 3,
+      "hi": 7,
+      "depth": 0,
+      "i": 3,
+      "j": 4,
+      "k": 7,
+      "left": [
+       2,
+       4,
+       5,
+       7
+      ],
+      "right": [
+       1,
+       2,
+       3,
+       6
+      ]
+     },
+     "metadata": {
+      "comparisons": 17,
+      "swaps": 0,
+      "writes": 24
+     }
+    },
+    {
+     "step_id": 55,
+     "algorithm": "merge_sort",
+     "event_type": "complete",
+     "description": "Sorted 8 elements: all runs have been merged into a[0..7]",
+     "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "mutations": [],
+     "variables": {},
+     "metadata": {
+      "comparisons": 17,
+      "swaps": 0,
+      "writes": 24
+     }
+    }
+   ],
+   "final_state": [
+    1,
+    2,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "found_index": null,
+   "stats": {
+    "steps": 56,
+    "comparisons": 17,
+    "swaps": 0,
+    "writes": 24
+   }
+  },
+  "linear_found": {
+   "execution_id": "fixture-linear_found",
+   "algorithm": "linear_search",
+   "initial_state": [
+    7,
+    3,
+    9,
+    3
+   ],
+   "target": 3,
+   "events": [
+    {
+     "step_id": 0,
+     "algorithm": "linear_search",
+     "event_type": "compare",
+     "description": "Compare a[0]=7 with target=3: 7 > 3 → no match, move to the next element",
+     "indices": [
+      0
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 0,
+      "target": 3
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 1,
+     "algorithm": "linear_search",
+     "event_type": "compare",
+     "description": "Compare a[1]=3 with target=3: 3 = 3 → match",
+     "indices": [
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 1,
+      "target": 3
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 2,
+     "algorithm": "linear_search",
+     "event_type": "found",
+     "description": "Found target 3 at index 1 after 2 comparisons",
+     "indices": [
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 1,
+      "target": 3
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 3,
+     "algorithm": "linear_search",
+     "event_type": "complete",
+     "description": "Linear search complete: target 3 is at index 1",
+     "indices": [
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "target": 3,
+      "result_index": 1
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 0
+     }
+    }
+   ],
+   "final_state": [
+    7,
+    3,
+    9,
+    3
+   ],
+   "found_index": 1,
+   "stats": {
+    "steps": 4,
+    "comparisons": 2,
+    "swaps": 0,
+    "writes": 0
+   }
+  },
+  "linear_missing": {
+   "execution_id": "fixture-linear_missing",
+   "algorithm": "linear_search",
+   "initial_state": [
+    7,
+    3,
+    9
+   ],
+   "target": 4,
+   "events": [
+    {
+     "step_id": 0,
+     "algorithm": "linear_search",
+     "event_type": "compare",
+     "description": "Compare a[0]=7 with target=4: 7 > 4 → no match, move to the next element",
+     "indices": [
+      0
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 0,
+      "target": 4
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 1,
+     "algorithm": "linear_search",
+     "event_type": "compare",
+     "description": "Compare a[1]=3 with target=4: 3 < 4 → no match, move to the next element",
+     "indices": [
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 1,
+      "target": 4
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 2,
+     "algorithm": "linear_search",
+     "event_type": "compare",
+     "description": "Compare a[2]=9 with target=4: 9 > 4 → no match, move to the next element",
+     "indices": [
+      2
+     ],
+     "mutations": [],
+     "variables": {
+      "i": 2,
+      "target": 4
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 3,
+     "algorithm": "linear_search",
+     "event_type": "not_found",
+     "description": "Checked all 3 elements; target 4 is not present",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "target": 4
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 4,
+     "algorithm": "linear_search",
+     "event_type": "complete",
+     "description": "Linear search complete: target 4 was not found",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "target": 4,
+      "result_index": null
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 0,
+      "writes": 0
+     }
+    }
+   ],
+   "final_state": [
+    7,
+    3,
+    9
+   ],
+   "found_index": null,
+   "stats": {
+    "steps": 5,
+    "comparisons": 3,
+    "swaps": 0,
+    "writes": 0
+   }
+  },
+  "binary_found": {
+   "execution_id": "fixture-binary_found",
+   "algorithm": "binary_search",
+   "initial_state": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+   ],
+   "target": 9,
+   "events": [
+    {
+     "step_id": 0,
+     "algorithm": "binary_search",
+     "event_type": "partition",
+     "description": "Search range is a[0..6] (7 candidates)",
+     "indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "hi": 6,
+      "round": 1,
+      "target": 9
+     },
+     "metadata": {
+      "comparisons": 0,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 1,
+     "algorithm": "binary_search",
+     "event_type": "select",
+     "description": "Select mid = (0 + 6) // 2 = 3, where a[3] = 7",
+     "indices": [
+      3
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "hi": 6,
+      "mid": 3,
+      "round": 1,
+      "target": 9
+     },
+     "metadata": {
+      "comparisons": 0,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 2,
+     "algorithm": "binary_search",
+     "event_type": "compare",
+     "description": "Compare a[3]=7 with target=9: 7 < 9 → a[3] is smaller than the target, discard a[0..3] and set lo = 4",
+     "indices": [
+      3
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "hi": 6,
+      "mid": 3,
+      "round": 1,
+      "target": 9
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 3,
+     "algorithm": "binary_search",
+     "event_type": "partition",
+     "description": "Search range is a[4..6] (3 candidates)",
+     "indices": [
+      4,
+      5,
+      6
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "hi": 6,
+      "round": 2,
+      "target": 9
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 4,
+     "algorithm": "binary_search",
+     "event_type": "select",
+     "description": "Select mid = (4 + 6) // 2 = 5, where a[5] = 11",
+     "indices": [
+      5
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "hi": 6,
+      "mid": 5,
+      "round": 2,
+      "target": 9
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 5,
+     "algorithm": "binary_search",
+     "event_type": "compare",
+     "description": "Compare a[5]=11 with target=9: 11 > 9 → a[5] is larger than the target, discard a[5..6] and set hi = 4",
+     "indices": [
+      5
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "hi": 6,
+      "mid": 5,
+      "round": 2,
+      "target": 9
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 6,
+     "algorithm": "binary_search",
+     "event_type": "partition",
+     "description": "Search range is a[4..4] (1 candidate)",
+     "indices": [
+      4
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "hi": 4,
+      "round": 3,
+      "target": 9
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 7,
+     "algorithm": "binary_search",
+     "event_type": "select",
+     "description": "Select mid = (4 + 4) // 2 = 4, where a[4] = 9",
+     "indices": [
+      4
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "hi": 4,
+      "mid": 4,
+      "round": 3,
+      "target": 9
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 8,
+     "algorithm": "binary_search",
+     "event_type": "compare",
+     "description": "Compare a[4]=9 with target=9: 9 = 9 → match",
+     "indices": [
+      4
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "hi": 4,
+      "mid": 4,
+      "round": 3,
+      "target": 9
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 9,
+     "algorithm": "binary_search",
+     "event_type": "found",
+     "description": "Found target 9 at index 4 after 3 rounds",
+     "indices": [
+      4
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 4,
+      "hi": 4,
+      "mid": 4,
+      "round": 3,
+      "target": 9
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 10,
+     "algorithm": "binary_search",
+     "event_type": "complete",
+     "description": "Binary search complete: target 9 is at index 4",
+     "indices": [
+      4
+     ],
+     "mutations": [],
+     "variables": {
+      "target": 9,
+      "result_index": 4
+     },
+     "metadata": {
+      "comparisons": 3,
+      "swaps": 0,
+      "writes": 0
+     }
+    }
+   ],
+   "final_state": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13
+   ],
+   "found_index": 4,
+   "stats": {
+    "steps": 11,
+    "comparisons": 3,
+    "swaps": 0,
+    "writes": 0
+   }
+  },
+  "binary_missing": {
+   "execution_id": "fixture-binary_missing",
+   "algorithm": "binary_search",
+   "initial_state": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "target": 4,
+   "events": [
+    {
+     "step_id": 0,
+     "algorithm": "binary_search",
+     "event_type": "partition",
+     "description": "Search range is a[0..3] (4 candidates)",
+     "indices": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "hi": 3,
+      "round": 1,
+      "target": 4
+     },
+     "metadata": {
+      "comparisons": 0,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 1,
+     "algorithm": "binary_search",
+     "event_type": "select",
+     "description": "Select mid = (0 + 3) // 2 = 1, where a[1] = 3",
+     "indices": [
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "hi": 3,
+      "mid": 1,
+      "round": 1,
+      "target": 4
+     },
+     "metadata": {
+      "comparisons": 0,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 2,
+     "algorithm": "binary_search",
+     "event_type": "compare",
+     "description": "Compare a[1]=3 with target=4: 3 < 4 → a[1] is smaller than the target, discard a[0..1] and set lo = 2",
+     "indices": [
+      1
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 0,
+      "hi": 3,
+      "mid": 1,
+      "round": 1,
+      "target": 4
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 3,
+     "algorithm": "binary_search",
+     "event_type": "partition",
+     "description": "Search range is a[2..3] (2 candidates)",
+     "indices": [
+      2,
+      3
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 2,
+      "hi": 3,
+      "round": 2,
+      "target": 4
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 4,
+     "algorithm": "binary_search",
+     "event_type": "select",
+     "description": "Select mid = (2 + 3) // 2 = 2, where a[2] = 5",
+     "indices": [
+      2
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 2,
+      "hi": 3,
+      "mid": 2,
+      "round": 2,
+      "target": 4
+     },
+     "metadata": {
+      "comparisons": 1,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 5,
+     "algorithm": "binary_search",
+     "event_type": "compare",
+     "description": "Compare a[2]=5 with target=4: 5 > 4 → a[2] is larger than the target, discard a[2..3] and set hi = 1",
+     "indices": [
+      2
+     ],
+     "mutations": [],
+     "variables": {
+      "lo": 2,
+      "hi": 3,
+      "mid": 2,
+      "round": 2,
+      "target": 4
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 6,
+     "algorithm": "binary_search",
+     "event_type": "not_found",
+     "description": "Search range is empty (lo = 2 > hi = 1); target 4 is not present",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "lo": 2,
+      "hi": 1,
+      "target": 4
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 0
+     }
+    },
+    {
+     "step_id": 7,
+     "algorithm": "binary_search",
+     "event_type": "complete",
+     "description": "Binary search complete: target 4 was not found",
+     "indices": [],
+     "mutations": [],
+     "variables": {
+      "target": 4,
+      "result_index": null
+     },
+     "metadata": {
+      "comparisons": 2,
+      "swaps": 0,
+      "writes": 0
+     }
+    }
+   ],
+   "final_state": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "found_index": null,
+   "stats": {
+    "steps": 8,
+    "comparisons": 2,
+    "swaps": 0,
+    "writes": 0
+   }
+  }
+ }
+}

@@ -22,3 +22,7 @@ coverage/
 # Local env
 .env
 .env.*
+
+# Local assistant/editor tooling config (kept out of the repository)
+.claude/
+AGENTS.md
