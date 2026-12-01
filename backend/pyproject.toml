@@ -25,3 +25,7 @@ include = ["app*"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+filterwarnings = [
+  # Newer Starlette prefers httpx2 for TestClient; httpx is kept for compatibility with older mirrors.
+  "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
